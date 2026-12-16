@@ -1,4 +1,4 @@
-name: Build Kiraayedar Pro v14 APK
+name: Build Kiraayedar Pro v15 APK
 
 on:
   push:
@@ -12,9 +12,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract v14 ZIP Project
+      - name: Extract v15 ZIP Project
         run: |
-          ZIP_FILE=$(ls KiraayedarOffline_v14*.zip 2>/dev/null | head -n 1)
+          rm -rf KiraayedarOffline app build.gradle.kts settings.gradle.kts gradle.properties
+          ZIP_FILE=$(ls KiraayedarOffline_v15*.zip 2>/dev/null | head -n 1)
           echo "Found ZIP: $ZIP_FILE"
           test -n "$ZIP_FILE"
           unzip -o "$ZIP_FILE"
@@ -47,5 +48,5 @@ jobs:
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Kiraayedar-Pro-v14-ContactAadhaar-APK
+          name: Kiraayedar-Pro-v15-SafeVault-APK
           path: app/build/outputs/apk/debug/app-debug.apk
